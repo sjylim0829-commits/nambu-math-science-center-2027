@@ -1,0 +1,870 @@
+/* 2027 남부 수학과학융합교육센터 — 영서중학교 전교직원 안내 슬라이드 전용 스타일 */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css');
+
+body, .deck, .notes-overlay, .overview {
+  font-family: 'Pretendard', 'SUIT', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif !important;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.num, .kpi-val, .tl-date, .col-num, .table-clean td, .slide-number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Slide Canvas Structure ===== */
+.deck .slide {
+  padding: 92px 104px 84px;
+  justify-content: flex-start;
+  background: var(--bg);
+}
+
+.deck .slide.is-cover {
+  justify-content: space-between;
+  padding: 96px 104px 86px;
+}
+
+/* Chrome */
+.deck-header {
+  top: 32px;
+  left: 104px;
+  right: 104px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--text-3);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+
+.deck-footer {
+  bottom: 28px;
+  left: 104px;
+  right: 104px;
+  font-size: 14px;
+  color: var(--text-3);
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.key-hints {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.key-hints kbd {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+/* Hide extra chrome in presenter preview mode */
+html[data-preview="1"] .deck-header,
+html[data-preview="1"] .deck-footer,
+html[data-preview="1"] .key-hints,
+body[data-preview="1"] .deck-header,
+body[data-preview="1"] .deck-footer {
+  display: none !important;
+}
+
+/* ===== Slide Heading System ===== */
+.s-head {
+  margin-bottom: 36px;
+}
+
+.s-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-2);
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+}
+
+.s-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 3px;
+  background: var(--accent-2);
+  border-radius: 2px;
+}
+
+.s-title {
+  font-size: 46px;
+  line-height: 1.22;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-1);
+  margin: 0 0 10px;
+}
+
+.s-sub {
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--text-2);
+  margin: 0;
+  font-weight: 400;
+}
+
+/* ===== Cover Slide ===== */
+.cover-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cover-badge {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.cover-date {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.cover-main {
+  display: grid;
+  grid-template-columns: 1.28fr 0.72fr;
+  gap: 64px;
+  align-items: center;
+  margin: auto 0;
+}
+
+.cover-eyebrow {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-2);
+  margin: 0 0 18px;
+  letter-spacing: 0.01em;
+}
+
+.cover-title {
+  font-size: 66px;
+  line-height: 1.16;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-1);
+  margin: 0 0 24px;
+}
+
+.cover-desc {
+  font-size: 24px;
+  line-height: 1.55;
+  color: var(--text-2);
+  margin: 0;
+  max-width: 34ch;
+}
+
+.cover-visual {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+}
+
+.cover-meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 2px solid var(--accent);
+}
+
+.meta-item .m-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-3);
+  margin-bottom: 6px;
+}
+
+.meta-item .m-val {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+/* ===== Slide 2: Asymmetric Editorial Split ===== */
+.split-45-55 {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 64px;
+  align-items: start;
+  flex: 1;
+}
+
+.meaning-lead {
+  padding-top: 8px;
+  border-top: 3px solid var(--accent);
+}
+
+.meaning-quote {
+  font-size: 30px;
+  line-height: 1.48;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: -0.02em;
+  margin: 22px 0 28px;
+}
+
+.point-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.point-list li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.point-list .pt-mark {
+  color: var(--accent-2);
+  font-weight: 800;
+  font-size: 18px;
+  padding-top: 2px;
+}
+
+.point-list strong {
+  color: var(--text-1);
+  font-weight: 700;
+}
+
+.task-stack {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-strong);
+}
+
+.task-row {
+  display: grid;
+  grid-template-columns: 64px 230px 1fr;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: baseline;
+}
+
+.task-num {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--accent-2);
+}
+
+.task-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.35;
+}
+
+.task-desc {
+  font-size: 18.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.tag-inline {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--accent);
+  color: var(--accent-ink);
+  vertical-align: 1px;
+  margin-right: 4px;
+}
+
+.tag-soft {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--surface-2);
+  color: var(--text-1);
+  border: 1px solid var(--border-strong);
+  vertical-align: 1px;
+  margin-right: 4px;
+}
+
+/* ===== Slide 3: KPI Strip + Split Rules ===== */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 38px;
+}
+
+.kpi-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+}
+
+.kpi-box.is-highlight {
+  border-top-color: var(--accent-2);
+}
+
+.kpi-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-2);
+  margin-bottom: 10px;
+}
+
+.kpi-val {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-1);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.kpi-note {
+  font-size: 16px;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+
+.split-50 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  flex: 1;
+}
+
+.col-panel {
+  border-top: 2px solid var(--border-strong);
+  padding-top: 22px;
+}
+
+.col-panel.is-accent {
+  border-top-color: var(--accent);
+}
+
+.col-panel h3 {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--text-1);
+  margin: 0 0 18px;
+}
+
+.rule-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rule-list li {
+  display: grid;
+  grid-template-columns: 136px 1fr;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.rule-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rule-key {
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.rule-list strong {
+  color: var(--text-1);
+  font-weight: 700;
+}
+
+/* ===== Slide 4: Timeline + Gantt Overlap ===== */
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  margin-bottom: 34px;
+}
+
+.tl-step {
+  border-top: 4px solid var(--border-strong);
+  padding-top: 18px;
+}
+
+.tl-step.is-now {
+  border-top-color: var(--accent-2);
+}
+
+.tl-step.is-major {
+  border-top-color: var(--accent);
+}
+
+.tl-date {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--accent-2);
+  margin-bottom: 6px;
+}
+
+.tl-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-1);
+  margin: 0 0 12px;
+  line-height: 1.3;
+}
+
+.tl-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 17px;
+  line-height: 1.48;
+  color: var(--text-2);
+}
+
+.tl-items li::before {
+  content: "· ";
+  font-weight: 800;
+  color: var(--accent-2);
+}
+
+/* Gantt Overlap Strip */
+.gantt-wrap {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 32px;
+}
+
+.gantt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+
+.gantt-head strong {
+  font-size: 20px;
+  color: var(--text-1);
+}
+
+.gantt-head span {
+  font-size: 16px;
+  color: var(--text-2);
+}
+
+.gantt-months {
+  display: grid;
+  grid-template-columns: 200px repeat(12, 1fr);
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-3);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.gantt-months > div:first-child {
+  text-align: left;
+}
+
+.gantt-row {
+  display: grid;
+  grid-template-columns: 200px repeat(12, 1fr);
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.gantt-row:last-child {
+  margin-bottom: 0;
+}
+
+.gantt-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.gantt-bar {
+  height: 36px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14.5px;
+  font-weight: 700;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.gantt-bar.bar-build {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.gantt-bar.bar-pre {
+  background: var(--surface-2);
+  color: var(--text-1);
+  border: 1.5px dashed var(--accent-2);
+}
+
+.gantt-bar.bar-open {
+  background: var(--accent-2);
+  color: var(--accent-ink);
+}
+
+/* ===== Slide 5: Space Diagram + Impact ===== */
+.space-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: stretch;
+  flex: 1;
+}
+
+.diagram-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.diagram-caption {
+  font-size: 16px;
+  color: var(--text-2);
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  line-height: 1.5;
+}
+
+.impact-blocks {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.impact-item {
+  border-left: 4px solid var(--accent);
+  padding: 6px 0 6px 24px;
+}
+
+.impact-item.is-good {
+  border-left-color: var(--good);
+}
+
+.impact-item h3 {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--text-1);
+  margin: 0 0 8px;
+}
+
+.impact-item p {
+  font-size: 18.5px;
+  line-height: 1.56;
+  color: var(--text-2);
+  margin: 0;
+}
+
+/* ===== Slide 6: Staff Impact Two-Column Comparison ===== */
+.compare-cols {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 48px;
+  flex: 1;
+}
+
+.reassure-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--good);
+  border-radius: var(--radius);
+  padding: 32px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.reassure-box h3 {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-1);
+  margin: 0 0 20px;
+}
+
+.coop-box {
+  border-top: 4px solid var(--accent);
+  padding-top: 26px;
+}
+
+.coop-box h3 {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-1);
+  margin: 0 0 20px;
+}
+
+.table-clean {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-clean th,
+.table-clean td {
+  text-align: left;
+  padding: 17px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 18.5px;
+  line-height: 1.48;
+  vertical-align: top;
+}
+
+.table-clean th {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-3);
+  border-bottom: 1.5px solid var(--border-strong);
+  padding-top: 6px;
+}
+
+.table-clean td:first-child {
+  font-weight: 700;
+  color: var(--text-1);
+  width: 168px;
+}
+
+.table-clean td:nth-child(2) {
+  color: var(--text-2);
+}
+
+.table-clean td:last-child {
+  width: 112px;
+  font-weight: 700;
+  color: var(--accent-2);
+  white-space: nowrap;
+}
+
+.note-strip {
+  margin-top: 20px;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text-1);
+  font-weight: 500;
+}
+
+/* ===== Slide 7: 3-Column Editorial Benefits ===== */
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 44px;
+  flex: 1;
+  padding-top: 12px;
+}
+
+.benefit-col {
+  border-top: 3px solid var(--accent);
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.col-num {
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--accent-2);
+  line-height: 1;
+  margin-bottom: 18px;
+}
+
+.benefit-col h3 {
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.32;
+  color: var(--text-1);
+  margin: 0 0 18px;
+}
+
+.benefit-col .b-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 19px;
+  line-height: 1.56;
+  color: var(--text-2);
+}
+
+.benefit-col .b-list li {
+  padding-left: 18px;
+  position: relative;
+}
+
+.benefit-col .b-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-2);
+}
+
+.benefit-col .b-list strong {
+  color: var(--text-1);
+}
+
+/* ===== Slide 8: Closing & Next Steps ===== */
+.closing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 48px;
+}
+
+.next-step {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 30px;
+}
+
+.next-step .ns-when {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.next-step h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-1);
+  margin: 0 0 10px;
+}
+
+.next-step p {
+  font-size: 18.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.closing-banner {
+  border-top: 2px solid var(--accent);
+  padding-top: 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-top: auto;
+}
+
+.closing-msg {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+  margin: 0 0 10px;
+}
+
+.closing-contact {
+  font-size: 18px;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.qa-mark {
+  font-size: 54px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--accent-2);
+  white-space: nowrap;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .slide, [data-anim] {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Print optimization (16:9 landscape PDF export) */
+@media print {
+  @page {
+    size: 1920px 1080px;
+    margin: 0;
+  }
+  .deck {
+    width: 1920px !important;
+  }
+  .slide {
+    width: 1920px !important;
+    height: 1080px !important;
+    max-height: 1080px !important;
+    padding: 92px 104px 84px !important;
+  }
+  .slide.is-cover {
+    padding: 96px 104px 86px !important;
+  }
+}
